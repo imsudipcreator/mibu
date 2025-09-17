@@ -1,10 +1,11 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Analytics01Icon, Invoice03Icon, PlusSignIcon, Settings01Icon, Wallet01Icon } from '@hugeicons/core-free-icons';
+import { HugeiconsIcon } from '@hugeicons/react-native';
+import { View } from 'react-native';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
@@ -14,20 +15,49 @@ export default function TabLayout() {
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
+        // tabBarButton: HapticTab,
+        tabBarShowLabel: false,
+        tabBarStyle: {
+          // backgroundColor: 'transparent',
+          paddingTop: 10,
+          height: 72,
+          borderWidth: 0,
+        }
       }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+
+          tabBarIcon: ({ color }) => <HugeiconsIcon icon={Invoice03Icon} color={color} strokeWidth={1.8} />,
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="wallet"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          tabBarIcon: ({ color }) => <HugeiconsIcon icon={Wallet01Icon} color={color} strokeWidth={1.8} />,
+        }}
+      />
+      <Tabs.Screen
+        name="create"
+        options={{
+          tabBarStyle: { display: 'none' },
+          tabBarIcon: () => (
+            <View style={{ borderRadius: 200 }} className={` ${colorScheme === 'dark' ? "bg-white" : "bg-black"} text-white p-3`}>
+              <HugeiconsIcon icon={PlusSignIcon} color={"white"} strokeWidth={1.8} />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="statistics"
+        options={{
+          tabBarIcon: ({ color }) => <HugeiconsIcon icon={Analytics01Icon} color={color} strokeWidth={1.8} />,
+        }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          tabBarIcon: ({ color }) => <HugeiconsIcon icon={Settings01Icon} color={color} strokeWidth={1.8} />,
         }}
       />
     </Tabs>
