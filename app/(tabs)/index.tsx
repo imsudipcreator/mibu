@@ -1,5 +1,6 @@
 
 import PText from '@/components/ui/poppins-text';
+import { useGlobalContext } from '@/contexts/global-context';
 import { ArrowDown01Icon, Search01Icon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react-native';
 import { useState } from 'react';
@@ -47,6 +48,7 @@ const { width } = Dimensions.get("screen")
 
 export default function HomeScreen() {
   const [selectedMonth, setSelectedMonth] = useState(months[0])
+  const { balance } = useGlobalContext()
   return (
     <SafeAreaView className='flex-1 bg-white'>
       <ScrollView contentContainerStyle={{ alignItems: "center" }} className='flex-1 flex flex-col '>
@@ -64,7 +66,7 @@ export default function HomeScreen() {
           </View>
           {/** Cash */}
           <PText className='text-5xl font-poppins-medium '>
-            ₹361.95
+            ₹{balance}
           </PText>
           {/** Graph */}
           <LineChart
